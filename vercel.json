@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["hnd1"],
+  "functions": {
+    "api/proxy.js": { "maxDuration": 60, "includeFiles": "origin-cert.pem" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/proxy?__p=/$1" }]
+}
